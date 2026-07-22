@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>eCommerce – Lexware Service Center</title>
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --color-white:        #FFFFFF;
+      --color-lx-light-gray:#C6CDD8;
+      --color-text-default: #545454;
+      --color-lexware-red:  #FF4554;
+      --color-lx-dark-gray: #4A5A6D;
+      --color-dark-333:     #333333;
+      --color-bg-light:     #EDF0F5;
+      --color-link-blue:    #0078D7;
+      --font-ui:            'Segoe UI', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #6e7d8e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: var(--font-ui);
+    }
+
+    /* ── Application window ── */
+    .lsc-window {
+      width: 934px;
+      height: 807px;
+      background: var(--color-white);
+      border: 1px solid var(--color-lx-light-gray);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Title bar ── */
+    .title-bar {
+      height: 28px;
+      flex-shrink: 0;
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-lx-light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 10px;
+    }
+
+    .title-bar__text {
+      font-size: 12px;
+      color: #000;
+      user-select: none;
+    }
+
+    .title-bar__close {
+      width: 16px;
+      height: 16px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+    }
+
+    .title-bar__close:focus-visible {
+      outline: 2px solid var(--color-link-blue);
+      outline-offset: 1px;
+      border-radius: 2px;
+    }
+
+    /* ── Toolbar / status bar ── */
+    .toolbar {
+      height: 41px;
+      flex-shrink: 0;
+      background: var(--color-bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px 0 10px;
+    }
+
+    .toolbar__home {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .toolbar__home:focus-visible {
+      outline: 2px solid var(--color-link-blue);
+      outline-offset: 1px;
+      border-radius: 2px;
+    }
+
+    .toolbar__user {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 6px;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      color: var(--color-lx-dark-gray);
+    }
+
+    .toolbar__user:focus-visible {
+      outline: 2px solid var(--color-link-blue);
+      outline-offset: 1px;
+      border-radius: 2px;
+    }
+
+    .toolbar__user-icon {
+      width: 15px;
+      height: 15px;
+    }
+
+    .toolbar__dropdown-icon {
+      width: 6px;
+      height: 6px;
+    }
+
+    /* ── Service header (logo + title + description) ── */
+    .service-header {
+      flex-shrink: 0;
+      padding: 18px 73px 18px 48px;
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      position: relative;
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-lx-light-gray);
+    }
+
+    .service-header__logo {
+      width: 48px;
+      height: 40px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .service-header__body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .service-header__title {
+      font-size: 16px;
+      font-weight: 400;
+      color: #000;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .service-header__desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-default);
+      line-height: 1.4;
+      max-width: 560px;
+    }
+
+    .service-header__badge {
+      position: absolute;
+      right: 73px;
+      top: 18px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--color-text-default);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* ── Main content area ── */
+    .content-area {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Custom scrollbar to match Windows style */
+    .content-area::-webkit-scrollbar { width: 8px; }
+    .content-area::-webkit-scrollbar-track { background: #f0f0f0; }
+    .content-area::-webkit-scrollbar-thumb { background: #b0b8c4; border-radius: 0; }
+    .content-area::-webkit-scrollbar-thumb:hover { background: #8a97a8; }
+
+    /* ── Gray prerequisite info box ── */
+    .info-box {
+      background: var(--color-bg-light);
+      padding: 12px 0 11px 155px;
+      display: grid;
+      grid-template-columns: 195px 1fr;
+      row-gap: 3px;
+    }
+
+    .info-box__label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-default);
+      line-height: 1.5;
+    }
+
+    .info-box__value {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-default);
+      line-height: 1.5;
+    }
+
+    /* ── Content sections ── */
+    .sections {
+      padding: 22px 74px 30px 131px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section__title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-default);
+      margin-bottom: 3px;
+      line-height: 1.4;
+    }
+
+    .section__text {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-default);
+      line-height: 1.4;
+    }
+
+    .section__link {
+      color: var(--color-link-blue);
+      text-decoration: none;
+    }
+
+    .section__link:hover {
+      text-decoration: underline;
+    }
+
+    .section__link:focus-visible {
+      outline: 2px solid var(--color-link-blue);
+      outline-offset: 2px;
+      border-radius: 1px;
+    }
+
+    .section__nav-bold {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lsc-window" role="dialog" aria-modal="true" aria-label="Lexware Service Center">
+
+    <!-- ── Title bar ── -->
+    <header class="title-bar">
+      <span class="title-bar__text">Lexware Service Center</span>
+      <button class="title-bar__close" aria-label="Fenster schließen">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" focusable="false">
+          <line x1="1" y1="1" x2="9" y2="9" stroke="#555" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="1" x2="1" y2="9" stroke="#555" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ── Toolbar ── -->
+    <div class="toolbar" role="toolbar" aria-label="Navigationsleiste">
+      <button class="toolbar__home" aria-label="Startseite">
+        <!-- Home / Startseite icon -->
+        <img
+          class="toolbar__home-icon"
+          src="https://www.figma.com/api/mcp/asset/65c92fac-388a-4641-9b3a-4e3cf7ca24f9"
+          alt=""
+          aria-hidden="true"
+          width="20"
+          height="20"
+        >
+      </button>
+
+      <button class="toolbar__user" aria-label="Benutzerkonto: Max.Mustermann@web.de">
+        <!-- User / Mein Lexware icon -->
+        <img
+          class="toolbar__user-icon"
+          src="https://www.figma.com/api/mcp/asset/9c5b1ce6-480e-47ac-883c-9fe27280c864"
+          alt=""
+          aria-hidden="true"
+        >
+        <span>Max.Mustermann@web.de</span>
+        <!-- Dropdown arrow -->
+        <img
+          class="toolbar__dropdown-icon"
+          src="https://www.figma.com/api/mcp/asset/ba754143-a7cb-4d02-a557-f66edb625ee9"
+          alt=""
+          aria-hidden="true"
+        >
+      </button>
+    </div>
+
+    <!-- ── Service header ── -->
+    <section class="service-header" aria-labelledby="service-title">
+      <!-- Lexware X logo -->
+      <img
+        class="service-header__logo"
+        src="https://www.figma.com/api/mcp/asset/681567f8-62eb-4068-aab0-50dd145af2c7"
+        alt="Lexware"
+        width="48"
+        height="40"
+      >
+
+      <div class="service-header__body">
+        <h1 class="service-header__title" id="service-title">eCommerce</h1>
+        <p class="service-header__desc">
+          Aktivieren Sie das kostenlose Modul „eCommerce" und starten Sie digital durch. Mit
+          eCommerce tauschen Sie Daten automatisch zwischen Ihrem Webshop und Ihrem Lexware
+          Programm aus. Das schafft Ihnen bis zu 60% mehr Zeit!
+        </p>
+      </div>
+
+      <span class="service-header__badge" aria-label="Art: Zusatzleistung">Zusatzleistung</span>
+    </section>
+
+    <!-- ── Main content ── -->
+    <main class="content-area" id="main-content">
+
+      <!-- Prerequisite info box -->
+      <div class="info-box" role="region" aria-label="Voraussetzungen">
+        <span class="info-box__label">Voraussetzung</span>
+        <span class="info-box__value">Aktuelle Programmversion</span>
+        <span class="info-box__label">Aufruf</span>
+        <span class="info-box__value">Verwaltung &gt; eCommerce</span>
+      </div>
+
+      <!-- Content sections -->
+      <div class="sections">
+
+        <article>
+          <h2 class="section__title">Webshop-Anbindung</h2>
+          <p class="section__text">
+            Möchten Sie einen Online-Shop an Ihre Warenwirtschaft anbinden? Dann bieten wir Ihnen
+            mit sync4 die richtige Lösung. Wie sync4 funktioniert und welche Vorteile Sie haben,
+            erfahren Sie hier:
+            <a class="section__link" href="https://lexware.de/sync4/" target="_blank" rel="noopener noreferrer">
+              https://lexware.de/sync4/
+            </a>
+          </p>
+        </article>
+
+        <article>
+          <h2 class="section__title">OpenTrans</h2>
+          <p class="section__text">
+            Nutzer von OpenTrans können Ihre Aufträge aus einem Webshop in Lexware mittels
+            Importfunktionen über das Menü
+            <span class="section__nav-bold">Verwaltung</span> &gt;
+            <span class="section__nav-bold">eCommerce</span> &gt;
+            <span class="section__nav-bold">Daten</span>
+            austauschen verarbeiten.
+          </p>
+        </article>
+
+        <article>
+          <h2 class="section__title">Lexware mobile</h2>
+          <p class="section__text">
+            Wenn Sie Lexware mobile nutzen, werden erstellte Belege im Bereich eCommerce
+            abgelegt und dort weiterverarbeitet. Damit können Sie auch unterwegs effektiv arbeiten.
+          </p>
+        </article>
+
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>
