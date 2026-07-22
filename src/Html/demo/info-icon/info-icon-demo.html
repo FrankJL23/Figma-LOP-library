@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info-Icon – Lexware LOP Bibliothek</title>
+  <style>
+    /* ── Design tokens ── */
+    :root {
+      --color-lexware-red:   #FF4554;
+      --color-lx-light-gray: #C6CDD8;
+      --color-lx-dark-gray:  #4A5A6D;
+      --color-text-default:  #545454;
+      --color-white:         #FFFFFF;
+      --color-bg-light:      #EDF0F5;
+      --font-ui:             'Segoe UI', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--color-bg-light);
+      color: var(--color-text-default);
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--color-lx-dark-gray);
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-default);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 16px;
+    }
+
+    .demo-section {
+      background: var(--color-white);
+      border: 1px solid var(--color-lx-light-gray);
+      border-radius: 2px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    /* ── Size scale ── */
+    .size-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .size-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .size-item span {
+      font-size: 11px;
+      color: var(--color-lx-dark-gray);
+    }
+
+    /* ── Inline SVG with CSS custom-color override ── */
+    .lx-info-icon {
+      display: inline-block;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .lx-info-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Color variant: dark/on-light */
+    .lx-info-icon--dark .icon-circle {
+      fill: var(--color-lx-dark-gray);
+    }
+
+    /* Color variant: disabled/muted */
+    .lx-info-icon--muted .icon-circle {
+      fill: var(--color-lx-light-gray);
+    }
+
+    /* ── Usage in context ── */
+    .context-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1px solid var(--color-lx-light-gray);
+      border-radius: 2px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--color-text-default);
+    }
+
+    .context-row p { flex: 1; }
+
+    /* ── Code block ── */
+    .code-block {
+      background: #f7f8fa;
+      border: 1px solid var(--color-lx-light-gray);
+      border-radius: 2px;
+      padding: 16px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 12px;
+      color: var(--color-lx-dark-gray);
+      white-space: pre;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>lx-info-icon — Lexware Programm/Zubehör/Info</h1>
+
+  <!-- ── 1. Size scale ── -->
+  <section class="demo-section" aria-labelledby="size-heading">
+    <h2 id="size-heading">Größen</h2>
+    <div class="size-row">
+      <div class="size-item">
+        <img src="info-icon.svg" width="16" height="16" alt="Information">
+        <span>16 px</span>
+      </div>
+      <div class="size-item">
+        <img src="info-icon.svg" width="20" height="20" alt="Information">
+        <span>20 px</span>
+      </div>
+      <div class="size-item">
+        <img src="info-icon.svg" width="24" height="24" alt="Information">
+        <span>24 px</span>
+      </div>
+      <div class="size-item">
+        <img src="info-icon.svg" width="32" height="32" alt="Information">
+        <span>32 px</span>
+      </div>
+      <div class="size-item">
+        <img src="info-icon.svg" width="48" height="48" alt="Information">
+        <span>48 px</span>
+      </div>
+      <div class="size-item">
+        <img src="info-icon.svg" width="64" height="64" alt="Information">
+        <span>64 px</span>
+      </div>
+      <div class="size-item">
+        <img src="info-icon.svg" width="126" height="126" alt="Information">
+        <span>126 px (original)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. Inline SVG for CSS color overrides ── -->
+  <section class="demo-section" aria-labelledby="inline-heading">
+    <h2 id="inline-heading">Inline SVG – Farbvarianten</h2>
+    <div class="size-row">
+
+      <!-- Default: Lexware Rot -->
+      <div class="size-item">
+        <div class="lx-info-icon" style="width:48px;height:48px;" aria-label="Information">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 126" fill="none" role="img" aria-hidden="true">
+            <circle class="icon-circle" cx="63.5" cy="63.2" r="59.5" fill="#FF4554"/>
+            <circle cx="63.5" cy="37" r="6.5" fill="#FFFFFF"/>
+            <rect x="57.5" y="57" width="12" height="33" rx="4" fill="#FFFFFF"/>
+            <circle cx="63.5" cy="63.2" r="61.5" stroke="#C6CDD8" stroke-width="3"/>
+          </svg>
+        </div>
+        <span>Standard</span>
+      </div>
+
+      <!-- Dark grey variant -->
+      <div class="size-item">
+        <div class="lx-info-icon lx-info-icon--dark" style="width:48px;height:48px;" aria-label="Information">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 126" fill="none" role="img" aria-hidden="true">
+            <circle class="icon-circle" cx="63.5" cy="63.2" r="59.5" fill="#4A5A6D"/>
+            <circle cx="63.5" cy="37" r="6.5" fill="#FFFFFF"/>
+            <rect x="57.5" y="57" width="12" height="33" rx="4" fill="#FFFFFF"/>
+            <circle cx="63.5" cy="63.2" r="61.5" stroke="#C6CDD8" stroke-width="3"/>
+          </svg>
+        </div>
+        <span>Dunkel</span>
+      </div>
+
+      <!-- Muted / disabled -->
+      <div class="size-item">
+        <div class="lx-info-icon lx-info-icon--muted" style="width:48px;height:48px;" aria-label="Information (inaktiv)" aria-disabled="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 126" fill="none" role="img" aria-hidden="true">
+            <circle class="icon-circle" cx="63.5" cy="63.2" r="59.5" fill="#C6CDD8"/>
+            <circle cx="63.5" cy="37" r="6.5" fill="#FFFFFF"/>
+            <rect x="57.5" y="57" width="12" height="33" rx="4" fill="#FFFFFF"/>
+            <circle cx="63.5" cy="63.2" r="61.5" stroke="#C6CDD8" stroke-width="3"/>
+          </svg>
+        </div>
+        <span>Deaktiviert</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── 3. In-context usage ── -->
+  <section class="demo-section" aria-labelledby="context-heading">
+    <h2 id="context-heading">Verwendungsbeispiele</h2>
+
+    <div class="context-row" role="note">
+      <img src="info-icon.svg" width="20" height="20" alt="Hinweis">
+      <p>Hier finden Sie weitere Informationen zu diesem Thema.</p>
+    </div>
+
+    <div class="context-row" role="note">
+      <img src="info-icon.svg" width="20" height="20" alt="Hinweis">
+      <p>Das Modul „eCommerce" ist ein kostenloses Zusatzmodul für Ihre Lexware-Software.</p>
+    </div>
+
+    <!-- As a button trigger -->
+    <div class="context-row">
+      <p>Weitere Details verfügbar</p>
+      <button type="button" style="background:none;border:none;cursor:pointer;padding:0;line-height:0;"
+              aria-label="Weitere Informationen anzeigen">
+        <img src="info-icon.svg" width="20" height="20" alt="">
+      </button>
+    </div>
+  </section>
+
+  <!-- ── 4. Usage code ── -->
+  <section class="demo-section" aria-labelledby="code-heading">
+    <h2 id="code-heading">Verwendung</h2>
+    <pre class="code-block">&lt;!-- Als &lt;img&gt; (einfachste Einbindung) --&gt;
+&lt;img src="info-icon.svg" width="24" height="24" alt="Information"&gt;
+
+&lt;!-- Als dekoratives Icon neben Text --&gt;
+&lt;img src="info-icon.svg" width="20" height="20" alt=""&gt;
+&lt;span&gt;Hinweis: ...&lt;/span&gt;
+
+&lt;!-- Als Inline-SVG für CSS-Farbsteuerung --&gt;
+&lt;svg viewBox="0 0 126 126" width="24" height="24" role="img" aria-label="Information"&gt;
+  &lt;circle cx="63.5" cy="63.2" r="59.5" fill="#FF4554"/&gt;
+  &lt;circle cx="63.5" cy="37" r="6.5" fill="#FFFFFF"/&gt;
+  &lt;rect x="57.5" y="57" width="12" height="33" rx="4" fill="#FFFFFF"/&gt;
+  &lt;circle cx="63.5" cy="63.2" r="61.5" stroke="#C6CDD8" stroke-width="3"/&gt;
+&lt;/svg&gt;</pre>
+  </section>
+
+</body>
+</html>
